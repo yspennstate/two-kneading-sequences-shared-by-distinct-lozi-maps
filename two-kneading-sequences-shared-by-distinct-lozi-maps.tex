@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Two kneading sequences shared by distinct Lozi maps}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Lozi maps in the parameter region of Misiurewicz, Berger et al.\ asked whether any two distinct kneading
+sequences determine the parameter pair. We give two Lozi maps with different parameters, near
+$(1.792374,0.238429)$ and $(1.748749,0.354071)$, and two distinct sequences that are kneading sequences of both
+maps. So the question has a negative answer as stated. The arc-code parts of the two sequences have length three,
+and the case of the rightmost and leftmost turning points of the first fold, which motivates the question, is not
+affected. The proof reduces each sequence to one equation in the eigenvalues of the fixed point and locates the two
+common solutions by a contraction argument in exact rational interval arithmetic, with a second existence proof by the
+Poincar\'e--Miranda theorem.
+\end{abstract}
+
+\section{Introduction}
+
+The Lozi map with parameters $(a,b)$ is
+\[
+ L_{a,b}(x,y)=(1+y-a|x|,\;bx).
+\]
+It was introduced by Lozi~\cite{Lozi} as a piecewise affine model of the H\'enon map. Misiurewicz~\cite{Mis80}
+proved that for
+\begin{equation}\label{eq:domain}
+ b>0,\qquad a\sqrt2-b>2,\qquad 2a+b<4
+\end{equation}
+the map has a hyperbolic strange attractor, the closure of the unstable manifold of the fixed point $X$ in the
+right half-plane. Kneading theory for these maps goes back to Ishii~\cite{Ishii1,Ishii2}. Misiurewicz and \v{S}timac introduced the
+set of kneading sequences of $L_{a,b}$ and proved that it determines the symbolic dynamics of the map~\cite{MS16}.
+A gluing point is a point of $W^u(X)$ on the vertical axis none of whose backward iterates lies on that axis. A
+turning point is the image of a gluing point, so it lies on the horizontal axis. The kneading sequences are the
+itineraries of the turning points, and the kneading set of $L_{a,b}$ is the set of all of them~\cite[Sections~3
+and~6]{MS16}; see also~\cite[Section~4]{MS18}. A single kneading sequence gives
+one equation in $(a,b)$, so one expects two of them to fix the parameters. Misiurewicz and \v{S}timac state this
+expectation for the Lozi family in~\cite{MS18}, and Berger et al.\ ask in Question~12 of~\cite{Berger} whether any two
+distinct kneading sequences determine a unique pair $(a,b)$, and in that way all the other kneading sequences. Their
+example is the pair formed by the rightmost turning point $T_0$ and the leftmost turning point $T_{-1}$ of the first
+fold, for which a numerical solve returns a unique parameter pair. For that pair, de Azevedo Silveira~\cite{Silveira}
+states injectivity when one of the two sequences changes sign infinitely often.
+
+We show that the question, as stated for any two sequences, has a negative answer.
+
+\begin{theorem}\label{thm:main}
+Let
+\begin{align*}
+ K_A &= +^\infty\,(-\,-\,+)\;0\;(+\,-\,-\,-\,+\,+)\,(+\,-)^\infty,\\
+ K_B &= +^\infty\,(-\,+\,+)\;0\;(+\,-\,-\,-)\;+^\infty .
+\end{align*}
+There are two parameter pairs satisfying \eqref{eq:domain}, approximately $(1.792374,\allowbreak 0.238429)$ and
+$(1.748749,\allowbreak 0.354071)$, such that $K_A$ and $K_B$ are kneading sequences of the Lozi map at each of them. At each pair,
+each of the two codes is realized by exactly one orbit through a turning point, and the two orbits are distinct.
+\end{theorem}
+
+In words: these two kneading sequences do not tell the two maps apart. The reason is simple to state. Each code, read
+as a condition on the parameters, cuts out a curve in the parameter plane, and two curves can cross more than once;
+here the curves of $K_A$ and $K_B$ cross at two points of the region \eqref{eq:domain}. The work lies in proving that
+the crossings exist and that all the sign conditions behind the codes hold there.
+
+Here $+$ and $-$ record the sign of the first coordinate, the symbol $0$ marks the time at which the first coordinate
+vanishes, and the turning point is the image of the point at that time. Exponents $\infty$ denote repetition towards
+$-\infty$ on the left and towards $+\infty$ on the right. In the convention of~\cite{MS18}, which keeps only the
+itinerary from the turning point on, the two kneading sequences are $+---++(+-)^\infty$ and $+---+^\infty$.
+
+In the notation of~\cite{MS16} a kneading sequence has the form $+^\infty\alpha\,\pm\,\beta$, where the finite word
+$\alpha$, the arc-code part, codes the arc of $W^u(X)$ that contains the point two steps before the turning point. For
+$K_A$ and $K_B$ the arc-code parts are the words $--+$ and $-++$ of length three: the backward orbit leaves the linear
+piece of the local unstable manifold three steps before the axis is reached. The kneading sequence of $T_0$ is the
+only one with an empty arc-code part~\cite[Section~6]{MS16}, and in the example of~\cite{Berger} the arc-code part of
+the sequence of $T_{-1}$ is the single symbol $-$. So Theorem~\ref{thm:main} says nothing about the pair
+$(T_0,T_{-1})$; see Section~\ref{sec:open}.
+
+The proof has two parts. Section~\ref{sec:equations} turns each code into one real equation in the two eigenvalues of
+$X$, with an explicit list of sign conditions. Section~\ref{sec:enclosures} encloses two solutions of the pair of
+equations in small squares and checks every sign condition on them, in exact rational interval arithmetic.
+Section~\ref{sec:turning} shows that each solution gives turning points with the two codes, and
+Section~\ref{sec:miranda} gives a second existence proof by boundary signs, in the original coordinates.
+
+\section{One equation for each code}\label{sec:equations}
+
+Write $x_n$ for the first coordinate of the orbit at time $n$. Since the second coordinate at time $n$ is $bx_{n-1}$,
+the orbit satisfies
+\begin{equation}\label{eq:rec}
+ x_{n+1}=1-a|x_n|+bx_{n-1}.
+\end{equation}
+On the right half-plane the map is affine with linear part $\left(\begin{smallmatrix}-a&1\\ b&0\end{smallmatrix}\right)$,
+whose eigenvalues are $-r$ and $s$ with
+\[
+ r=\tfrac12\bigl(a+\sqrt{a^2+4b}\bigr),\qquad s=b/r,\qquad a=r-s,\qquad b=rs .
+\]
+The map $(r,s)\mapsto(a,b)$ is injective on $r>1$, $s>0$, since $r$ is the positive root of $r^2-ar-b=0$. We work in
+$(r,s)$. On the two squares used below $r>1$ and $0<s<1$. The fixed point $X$ has first coordinate $u_x=1/(1+a-b)$.
+
+\paragraph{Normalization.} Put $z_n=(1-s)x_n$. Then \eqref{eq:rec} becomes $z_{n+1}=1-s-a|z_n|+bz_{n-1}$, and the
+fixed point has normalized coordinate $u=1/(1+r)$, because $(1-s)(1+r)=1+a-b$. On a stretch of the orbit with
+prescribed signs $\epsilon_n\in\{1,-1\}$ the recurrence is affine:
+\begin{equation}\label{eq:affine}
+ z_{n+1}=1-s-a\epsilon_nz_n+bz_{n-1}.
+\end{equation}
+
+\paragraph{The past.} Both codes put the marked zero at time $0$ and the past word at times $-3,-2,-1$. Set
+$z_{-3}=t$. The points at times $\le-3$ lie on the line through $X$ in the unstable direction, on which the
+right-half-plane branch acts by multiplication by $-r$ about $X$; so
+\[
+ z_{-3-j}=u+(-r)^{-j}(t-u)\qquad(j\ge0),
+\]
+and in particular $z_{-4}=(1-t)/r$. If $1-r<t<0$, every $z_n$ with $n\le-4$ is positive. Indeed, for odd $j$ the
+value lies above $u$; for even $j\ge2$ it is smallest at $j=2$, where positivity is $t>u(1-r^2)=1-r$. So the
+past is $+^\infty$ followed by the prescribed sign of $t$, and it converges to $X$.
+
+\paragraph{The zero.} Apply \eqref{eq:affine} with the signs of the past word, starting from
+$(z_{-4},z_{-3})=((1-t)/r,t)$. The result at time $0$ is affine in $t$, say $z_0=A_0t+B_0$, and we choose
+$t=-B_0/A_0$. The coefficient $A_0$ is nonzero on \eqref{eq:domain}. Indeed $a-b>1$ there, because $b<a\sqrt2-2$
+and $a<2$ give $a-b>2-a(\sqrt2-1)>1$. The coefficients of $t$ start at $1$ (time $-3$) and $-1/r$ (time $-4$); if
+at some step the previous coefficient is not larger in absolute value than the current one, then the next one is at
+least $a-b>1$ times the current one in absolute value. So the coefficients grow and $A_0\ne0$.
+
+\paragraph{The future.} Since $z_0=0$, the next value is $z_1=1-s+bz_{-1}$. Continue \eqref{eq:affine} with the
+forward words $+---++$ (code $K_A$, times $1$ to $6$) and $+---$ (code $K_B$, times $1$ to $4$). We write $z^A_n$
+and $z^B_n$ for the two orbits.
+
+\paragraph{The tails.} For $K_B$ the tail $+^\infty$ means the orbit approaches $X$ along the stable direction, on which
+the right branch multiplies the distance to $X$ by $s$. For $K_A$ the tail $(+-)^\infty$ means the orbit approaches the
+period-two orbit that alternates between the half-planes. Put
+\[
+ v=1-b,\quad D=v^2+a^2,\quad P=\frac{(1-s)(v+a)}{D},\quad N=\frac{(1-s)(v-a)}{D},\quad
+ m=\frac{2b}{a+\sqrt{a^2-4b}} .
+\]
+Then $P$ and $N$ are the normalized first coordinates of the period-two orbit, and $m$ is the smaller root of
+$m^2-am+b=0$. On \eqref{eq:domain} and the squares below, $a>1+b$ and $0<b<1$, so $a^2>4b$; the polynomial
+$m^2-am+b$ is positive at $0$ and negative at $1$, so $0<m<1$. The two residuals are
+\begin{equation}\label{eq:res}
+ F_A=z^A_7-P-m\,(z^A_6-N),\qquad F_B=z^B_5-u-s\,(z^B_4-u).
+\end{equation}
+
+\begin{lemma}\label{lem:tails}
+Suppose $P>0>N$.
+\begin{enumerate}
+\item If $F_A=0$ and $m|z^A_6-N|<\min(P,-N)$, then $z^A_n$ is positive for odd $n\ge7$ and negative for even
+$n\ge8$, and the orbit converges to the period-two orbit.
+\item If $F_B=0$ and $z^B_5>0$, then $z^B_n>0$ for all $n\ge5$ and the orbit converges to $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Write $p_n=z^A_n-P$ for odd $n$ and $q_n=z^A_n-N$ for even $n$. While the signs alternate, with $+$ at odd times,
+the affine recurrence \eqref{eq:affine} and the fact that $(P,N)$ is a period-two orbit give
+\[
+ q_{n+1}=-a\,p_n+b\,q_{n-1}\quad(n\text{ odd}),\qquad p_{n+1}=a\,q_n+b\,p_{n-1}\quad(n\text{ even}).
+\]
+The hypothesis $F_A=0$ says $p_7=m\,q_6$. Then $q_8=(b-am)\,q_6=-m^2q_6=-m\,p_7$, because $m^2-am+b=0$, and in the
+same way $p_9=a\,q_8+b\,p_7=(b-am)\,p_7=m\,q_8$. The relation of the first step is therefore repeated with the two
+phases exchanged, and by induction every later deviation is $m$ times the previous one in absolute value. All of them
+are at most $m|q_6|<\min(P,-N)$, so $z^A_n=P+p_n>0$ for odd $n\ge7$ and $z^A_n=N+q_n<0$ for even $n\ge8$; this keeps
+the alternating signs, which the induction assumed, and the deviations tend to $0$ since $m<1$.
+
+(2) If $F_B=0$ then $z^B_5-u=s\,(z^B_4-u)$, so the pair $(z^B_4,z^B_5)$ lies on the stable line of $X$, and as long as
+the signs are $+$ we have $z^B_n-u=s^{n-5}(z^B_5-u)$. These values lie between $z^B_5$ and $u$, which are both
+positive, so the signs stay $+$ and $z^B_n\to u$.
+\end{proof}
+\section{Two enclosures}\label{sec:enclosures}
+
+This section locates two zeros of $F=(F_A,F_B)$ and checks, on a neighbourhood of each, every sign condition used in
+Sections~\ref{sec:equations} and~\ref{sec:turning}. Let $h=1/20000000$ and let $S_1,S_2$ be the closed squares of
+radius $h$ in the maximum norm, in the coordinates $q=(r,s)$, centred at
+\[
+ c_1=(1.91676565,\;0.12439137),\qquad c_2=(1.93201447,\;0.18326521).
+\]
+For $i=1,2$ put $Q_i(q)=q-M_iF(q)$ with
+\[
+ M_1=\begin{pmatrix}0.0961&-0.4408\\ 0.4834&-1.7128\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}-0.1199&0.3215\\-0.3607&1.2899\end{pmatrix}.
+\]
+All decimals here are exact rational numbers, and the determinants
+\[
+\det M_1=606033/12500000,\qquad \det M_2=-967349/25000000
+\]
+are nonzero, so zeros of $Q_i-\mathrm{id}$ are zeros of $F$.
+
+\begin{lemma}\label{lem:enclosure}
+For $i=1,2$ the map $Q_i$ sends $S_i$ into itself and is a contraction there. Hence $F$ has exactly one zero $q_i$ in
+$S_i$. Moreover, the following hold on all of $S_i$.
+\begin{enumerate}
+\item the three inequalities of \eqref{eq:domain} hold, and $r>1$, $0<s<1$;
+\item $1-r<t<0$ for both codes, and every prescribed sign of $z^A_n$ ($-3\le n\le6$, $n\ne0$) and of $z^B_n$
+($-3\le n\le4$, $n\ne0$) holds strictly;
+\item $P>0>N$, $0<m<1$, $\min(P,-N)-m|z^A_6-N|>0$, $z^B_5>0$ and $u>0$.
+\end{enumerate}
+The domain margins, the cut-off margins $t-(1-r)$, the signed values in (2) and the three quantities
+$\min(P,-N)-m|z^A_6-N|$, $z^B_5$ and $u$ all exceed $0.0696$ on $S_1\cup S_2$.
+\end{lemma}
+
+\begin{proof}
+The quantities are evaluated by interval arithmetic with rational endpoints: sums, products and quotients are exact,
+and a quotient is formed only when the denominator interval excludes $0$. For a square root of a nonnegative rational
+$w$ the lower endpoint is $2^{-48}\lfloor2^{48}\sqrt w\rfloor$, computed with integer square roots, and the upper one
+adds $2^{-48}$. Derivatives are carried along by the sum, product, quotient and square-root rules on the same
+intervals (first-order dual numbers), starting from the two unit vectors. This gives an enclosure of $DQ_i$ on $S_i$
+and an enclosure of $M_iF(c_i)$. The bounds obtained are
+\[
+\begin{array}{c|c|c|c}
+ i & \sup_{S_i}\|DQ_i\|_\infty & \|M_iF(c_i)\|_\infty/h & \text{sum}\\ \hline
+ 1 & <0.002442 & <0.06891 & <0.07136\\
+ 2 & <0.001329 & <0.09440 & <0.09573
+\end{array}
+\]
+with the matrix norm bounded by the largest absolute row sum. For $q\in S_i$ we get
+$\|Q_i(q)-c_i\|_\infty\le\|Q_i(q)-Q_i(c_i)\|_\infty+\|M_iF(c_i)\|_\infty<h$, so $Q_i(S_i)\subset S_i$, and $Q_i$ is a
+contraction with constant below $0.0025$. The contraction principle gives the unique fixed point. The listed
+inequalities are evaluated on the whole square in the same arithmetic; the smallest of the lower bounds in the last
+statement is $0.069688\ldots$, for the sign of $z^A_{-2}$ on $S_2$. The script \texttt{check\_enclosures.py} performs
+every one of these evaluations; it prints the margins of the last statement and asserts the inequalities $r>1$,
+$0<s<1$, $0<m<1$ and $P>0>N$.
+\end{proof}
+
+The two squares are disjoint, since $S_1$ lies below $s=0.1244$ and $S_2$ above $s=0.1832$, and $(r,s)\mapsto(a,b)$
+is injective, so they give two different parameter pairs. In terms of $(a,b)$ the zeros satisfy
+\[
+ a\in[1.79237418,1.79237438],\qquad b\in[0.23842900,0.23842921]
+\]
+and $a\in[1.74874916,1.74874936]$, $b\in[0.35407093,0.35407115]$; the script prints both enclosures.
+
+\section{Turning points}\label{sec:turning}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $i\in\{1,2\}$, let $(r,s)=q_i$, and let $(a,b)$ be the corresponding parameters; they satisfy \eqref{eq:domain}
+by Lemma~\ref{lem:enclosure}. Consider one of the two codes, say $K_A$, and the value $t_*=-B_0/A_0$ from
+Section~\ref{sec:equations}.
+
+The points with $z_{-3}=t$ for $t$ near $t_*$ form a segment $\sigma$ of the line through $X$ in the unstable
+direction. Since $1-r<t_*<0$ strictly, the whole backward orbit of a point of $\sigma$ near $t_*$ stays in the open
+right half-plane and converges to $X$, so $\sigma$ lies in $W^u(X)$. Along $\sigma$ the signs at times $-3,-2,-1$ are
+the prescribed ones, by the strict inequalities of Lemma~\ref{lem:enclosure}, and the first coordinate at time $0$ is
+the affine function $A_0t+B_0$ of $t$ with $A_0\ne0$. So the image of $\sigma$ at time $0$ crosses the vertical axis
+transversally at the point with $t=t_*$. At time $1$ the second coordinate is $bx_0$, which changes sign with $x_0$,
+so the image curve crosses the horizontal axis transversally. The crossing point $T$ is a turning point.
+
+For $t=t_*$ the forward orbit from time $1$ on follows the word $+---++$ by Lemma~\ref{lem:enclosure}, and by
+Lemma~\ref{lem:tails}(1), applied with $F_A(q_i)=0$, it then alternates for ever. Every coordinate except the one at
+time $0$ has a strict sign, so the itinerary of $T$ is $K_A$, with its only ambiguity at the marked zero. The same
+argument with Lemma~\ref{lem:tails}(2) gives a turning point with itinerary $K_B$.
+
+For each code there is only one such orbit at these parameters. A point of $W^u(X)$ whose backward orbit stays in the
+right half-plane from time $-4$ on lies on the line through $X$ in the unstable direction, so the past word puts the
+point at time $-3$ on that line, and the zero at time $0$ then forces $t=t_*$. The two turning points are distinct,
+because the signs of their orbits differ at time $-2$.
+\end{proof}
+
+\begin{remark}
+In the notation of~\cite[Sections~4--6]{MS16} the kneading sequence of a turning point $T$ is written
+$+^\infty\alpha\,\pm\,\vec k$, where $\alpha$ is the arc-code of the basic arc containing $L_{a,b}^{-2}(T)$, the symbol
+$\pm$ belongs to the gluing point $L_{a,b}^{-1}(T)$ and may be read either way, and $\vec k$ is the itinerary of $T$.
+In $K_A$ and $K_B$ the symbol $0$ stands at that place. Both readings are limits of itineraries of points of $\sigma$ on
+either side of $t_*$, since the finitely many strict signs are locally constant on $\sigma$ and the crossing of the axis
+is transversal.
+\end{remark}
+
+\section{A second existence proof}\label{sec:miranda}
+
+The existence of the two zeros can also be shown without derivative bounds, in the original coordinates. Start at time
+$0$ with $x_0=0$, write $w=x_{-1}$, and run the affine recurrence backwards through the past word,
+\[
+ x_{n-1}=\frac{x_{n+1}-1+a\epsilon_nx_n}{b},\qquad n=-1,-2,-3 .
+\]
+The defect $J(w)=x_{-4}-u_x+(x_{-3}-u_x)/r$ is affine in $w$ and vanishes when the pair $(x_{-4},x_{-3})$ lies on the
+unstable line of $X$; this fixes $w$. Run the forward words from $x_1=1+bw$, put $P_x=P/(1-s)$, $N_x=N/(1-s)$,
+$U=x^A_7-P_x$ and $V=x^A_6-N_x$, and set
+\[
+ E_A=U^2-aUV+bV^2,\qquad E_B=x^B_5-u_x-s\,(x^B_4-u_x).
+\]
+On the squares below $0<U/V<1$, and $E_A=0$ then forces $U/V=m$, because the other root of $\mu^2-a\mu+b=0$ is larger
+than $1$; so the zeros of $(E_A,E_B)$ there are the zeros of $F$. Put $(r,s)=d_i+10^{-8}R_i(\xi,\eta)$ with
+$(\xi,\eta)\in[-1,1]^2$ and
+\[
+ d_1=(1.916765652668,\,0.124391366559),\quad
+ R_1=\begin{pmatrix}-0.11894&-0.38595\\-0.59793&-1.49972\end{pmatrix},
+\]
+\[
+ d_2=(1.932014467029,\,0.183265214718),\quad
+ R_2=\begin{pmatrix}0.14968&0.26255\\0.45030&1.05349\end{pmatrix}.
+\]
+On the faces $\xi=\pm1$ the sign of $E_A$ is the sign of $\xi$, and on the faces $\eta=\pm1$ the sign of $E_B$ is the
+sign of $\eta$. These signs are checked in exact interval arithmetic on dyadic pieces of each face, bisecting a piece
+whenever its interval contains $0$; each face of $E_A$ uses $1024$ pieces and each face of $E_B$ uses $128$, and all
+signed lower bounds exceed $10^{-9}$. By the Poincar\'e--Miranda theorem the system $E_A=E_B=0$ has a solution inside
+each parallelogram. Each parallelogram lies inside the corresponding square $S_i$, so this is a second proof that the
+zeros $q_1,q_2$ exist.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The primary pair.} Do the kneading sequences of $T_0$ and $T_{-1}$ determine $(a,b)$ on the whole region
+\eqref{eq:domain}? This is the case that motivated Question~12 of~\cite{Berger}; the numerics there and the statement
+of~\cite{Silveira} point to a positive answer. Our construction does not reach it, because it uses the freedom to
+choose two turning points far along $W^u(X)$, where the two equations are polynomials of higher degree in $(r,s)$ and
+can have two common solutions in the region. For $T_0$ and $T_{-1}$ the past words are fixed and short, and nothing
+in our argument bounds the number of common solutions.
+\item \emph{How many maps share two sequences.} For two kneading sequences with eventually periodic tails, the set of
+parameters realizing both is cut out by two equations of the type \eqref{eq:res}. Is it always finite, and is its size
+bounded in terms of the lengths of the past and forward words? The equations are algebraic in $(r,s)$ only after the
+square roots in $m$ and in the eigenvalues are cleared, and we have no bound on the number of real solutions in the
+region.
+\item \emph{Pairs that do determine the parameters.} Is there a natural class of pairs of kneading sequences, for
+example pairs whose turning points are adjacent along $W^u(X)$, or whose codes have past words of length at most one,
+for which the parameters are determined? Our example has past words of length three, and the proof gives no
+information about shorter ones.
+\item \emph{The full kneading set.} The two maps of Theorem~\ref{thm:main} share two kneading sequences. Are their
+kneading sets different, as one expects, and how many kneading sequences are needed to separate two given Lozi maps?
+Misiurewicz and \v{S}timac~\cite{MS18} conjecture that in a generic $n$-parameter family of Lozi-like maps, $n$
+kneading sequences determine all the others; our example shows that the choice of the $n$ sequences matters, and the
+argument says nothing about the remaining sequences of the two maps.
+\item \emph{Other examples.} In Theorem~\ref{thm:main} one tail ends on $X$ and the other on the period-two orbit.
+Do such coincidences occur when both tails end on $X$, so that both turning points lie on the stable manifold of the
+same fixed point? The method applies to any pair of codes with eventually periodic tails, but whether two common
+solutions exist has to be decided pair by pair, and we do not know a structural reason for it.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{check\_enclosures.py} (Python~3, standard library only) carries out the exact interval evaluations
+of Lemma~\ref{lem:enclosure} and Section~\ref{sec:miranda} and prints every bound quoted there. Its output is
+\texttt{CHECK.log}. Both are distributed with the source files at
+\url{https://github.com/yspennstate/two-kneading-sequences-shared-by-distinct-lozi-maps}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~12 of Berger et al.~\cite{Berger} was taken. An OpenAI Codex
+session (model gpt-6.2-sol) produced the two codes, the proof with both existence arguments, and exact rational
+certificates. A second Codex session of the same model, given the manuscript as a blind auditor, checked the argument
+line by line and wrote the certificate script \texttt{check\_enclosures.py} distributed with this paper. A Claude Opus 5.5 (Anthropic) session, which
+consulted a second Claude model acting as reviewer, checked the argument and the script by hand, recomputed the two
+solutions independently in high-precision arithmetic in the original coordinates, compared the definition of the
+kneading set with~\cite{MS18}, and wrote the present text and the open problems. The kneading theory used here is that
+of Ishii~\cite{Ishii1,Ishii2} and of Misiurewicz and \v{S}timac~\cite{MS16,MS18}, and the question is that of Berger
+et al.~\cite{Berger}. The computations are in Python: exact rational interval arithmetic for the certificate, and
+$90$-digit decimal arithmetic for the independent recomputation. No proof assistant was used. The human author directed and authorized the final release of this paper,
+stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+\bibitem{Berger}
+P.~Berger, E.~Bedford, F.~Bianchi, X.~Buff, S.~Crovisier, T.-C.~Dinh, R.~Dujardin, C.~Favre, T.~Firsova, P.~Ingram,
+Y.~Ishii, L.~Palmisano, E.~Pujals, J.~Raissy, S.~\v{S}timac and G.~Vigny, \emph{H\'enon maps: a list of open
+problems}, Arnold Math.\ J.\ \textbf{10} (2024), 585--620. \url{https://doi.org/10.1007/s40598-024-00252-x};
+arXiv:2312.03907.
+
+\bibitem{Silveira}
+G.~de Azevedo Silveira, \emph{Kneading sequences determine parameters for the Lozi family}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.18829061}
+
+\bibitem{Ishii1}
+Y.~Ishii, \emph{Towards a kneading theory for Lozi mappings I: a solution of the pruning front conjecture and the first
+tangency problem}, Nonlinearity \textbf{10} (1997), 731--747. \url{https://doi.org/10.1088/0951-7715/10/3/008}
+
+\bibitem{Ishii2}
+Y.~Ishii, \emph{Towards a kneading theory for Lozi mappings II: monotonicity of the topological entropy and Hausdorff
+dimension of attractors}, Comm.\ Math.\ Phys.\ \textbf{190} (1997), 375--394.
+\url{https://doi.org/10.1007/s002200050245}
+
+\bibitem{Lozi}
+R.~Lozi, \emph{Un attracteur \'etrange(?) du type attracteur de H\'enon}, J.\ Physique Colloque \textbf{39} (1978),
+C5-9--C5-10. \url{https://doi.org/10.1051/jphyscol:1978505}
+
+\bibitem{Mis80}
+M.~Misiurewicz, \emph{Strange attractors for the Lozi mappings}, Ann.\ New York Acad.\ Sci.\ \textbf{357} (1980),
+348--358. \url{https://doi.org/10.1111/j.1749-6632.1980.tb29702.x}
+
+\bibitem{MS16}
+M.~Misiurewicz and S.~\v{S}timac, \emph{Symbolic dynamics for Lozi maps}, Nonlinearity \textbf{29} (2016), 3031--3046.
+\url{https://doi.org/10.1088/0951-7715/29/10/3031}
+
+\bibitem{MS18}
+M.~Misiurewicz and S.~\v{S}timac, \emph{Lozi-like maps}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{38} (2018),
+2965--2985. \url{https://doi.org/10.3934/dcds.2018127}; arXiv:1705.08511.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,84 @@
+Exact rational intervals, sqrt mesh 2^-48, deterministic, seed none.
+Boundary checks passed for the past cutoff, t=0, the strict domain,
+the B residual at z5=0, and the extraneous large root of E_A.
+Contraction square 1, det(M)=606033/12500000
+  ||DQ|| upper: 0.002441584688
+  shift/h upper: 0.068908469909
+  self-map bound upper: 0.071350054597
+  b lower: 0.238429003114
+  a sqrt(2)-b-2 lower: 0.296370666973
+  4-2a-b lower: 0.176822032769
+  A past cutoff lower: 0.236024705925
+  B past cutoff lower: 0.399356753398
+  A sign at -3 lower: 0.680740119600
+  A sign at -2 lower: 0.135462576288
+  A sign at -1 lower: 0.470496992738
+  B sign at -3 lower: 0.517408231361
+  B sign at -2 lower: 0.136970622396
+  B sign at -1 lower: 0.506737778806
+  A sign at +1 lower: 0.987788708947
+  A sign at +2 lower: 0.894878297212
+  A sign at +3 lower: 0.492830128347
+  A sign at +4 lower: 0.221092257489
+  A sign at +5 lower: 0.361804879418
+  A sign at +6 lower: 0.174368016726
+  B sign at +1 lower: 0.996429563441
+  B sign at +2 lower: 0.910365941701
+  B sign at +3 lower: 0.518529588932
+  B sign at +4 lower: 0.270848010717
+  A tail lower: 0.178309105437
+  B time +5 lower: 0.266498448045
+  B fixed coordinate lower: 0.342845501783
+  a: [1.792374180000, 1.792374380000]
+  b: [0.238429003114, 0.238429207231]
+Contraction square 2, det(M)=-967349/25000000
+  ||DQ|| upper: 0.001328202959
+  shift/h upper: 0.094399941753
+  self-map bound upper: 0.095728144712
+  b lower: 0.354070931803
+  a sqrt(2)-b-2 lower: 0.119033635928
+  4-2a-b lower: 0.148430136668
+  A past cutoff lower: 0.248717452892
+  B past cutoff lower: 0.338973804647
+  A sign at -3 lower: 0.683296118901
+  A sign at -2 lower: 0.069688801658
+  A sign at -1 lower: 0.452927124493
+  B sign at -3 lower: 0.593039887281
+  B sign at -2 lower: 0.071604038165
+  B sign at -1 lower: 0.481535481770
+  A sign at +1 lower: 0.977103069008
+  A sign at +2 lower: 0.891973331162
+  A sign at +3 lower: 0.397138178373
+  A sign at +4 lower: 0.193582044343
+  A sign at +5 lower: 0.337567485152
+  A sign at +6 lower: 0.157822123223
+  B sign at +1 lower: 0.987232456726
+  B sign at +2 lower: 0.909687089425
+  B sign at +3 lower: 0.424528637098
+  B sign at +4 lower: 0.247753012923
+  A tail lower: 0.161707018885
+  B time +5 lower: 0.233140073280
+  B fixed coordinate lower: 0.341062431027
+  a: [1.748749160000, 1.748749360000]
+  b: [0.354070931803, 0.354071143332]
+Boundary square 1, det(R)=-523943867/10000000000
+  r: [1.916765647619, 1.916765657717]
+  s: [0.124391345582, 0.124391387536]
+  U/V: [0.144682929214, 0.144731216349]
+  |V|: [0.470948038271, 0.470959060109]
+  weakest non-face margin (A sign at -2): 0.154702804833
+  E_A face -1: 1024 cells, signed lower 0.000000001402785, parent cells containing zero 512/512
+  E_A face +1: 1024 cells, signed lower 0.000000001384584, parent cells containing zero 512/512
+  E_B face -1: 128 cells, signed lower 0.000000002502673, parent cells containing zero 64/64
+  E_B face +1: 128 cells, signed lower 0.000000002510011, parent cells containing zero 64/64
+Boundary square 2, det(R)=197300591/5000000000
+  r: [1.932014462906, 1.932014471152]
+  s: [0.183265199680, 0.183265229756]
+  U/V: [0.233684332074, 0.233721967669]
+  |V|: [0.510588176045, 0.510597046390]
+  weakest non-face margin (A sign at -2): 0.085325548555
+  E_A face -1: 1024 cells, signed lower 0.000000001670846, parent cells containing zero 512/512
+  E_A face +1: 1024 cells, signed lower 0.000000001671818, parent cells containing zero 512/512
+  E_B face -1: 128 cells, signed lower 0.000000003169925, parent cells containing zero 64/64
+  E_B face +1: 128 cells, signed lower 0.000000003169691, parent cells containing zero 64/64
+All exact certificate inequalities passed.
