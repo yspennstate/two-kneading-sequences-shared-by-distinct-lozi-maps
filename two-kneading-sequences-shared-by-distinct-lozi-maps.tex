@@ -52,7 +52,9 @@ expectation for the Lozi family in~\cite{MS18}, and Berger et al.\ ask in Questi
 distinct kneading sequences determine a unique pair $(a,b)$, and in that way all the other kneading sequences. Their
 example is the pair formed by the rightmost turning point $T_0$ and the leftmost turning point $T_{-1}$ of the first
 fold, for which a numerical solve returns a unique parameter pair. For that pair, de Azevedo Silveira~\cite{Silveira}
-states injectivity when one of the two sequences changes sign infinitely often.
+states injectivity when one of the two sequences changes sign infinitely often. He~\cite{He} describes the
+kneading itineraries of the turning points from finite past words throughout~\eqref{eq:domain}, which answers
+Problem~2 of Section~4 of~\cite{Berger}.
 
 We show that the question, as stated for any two sequences, has a negative answer.
 
@@ -338,19 +340,23 @@ of Lemma~\ref{lem:enclosure} and Section~\ref{sec:miranda} and prints every boun
 Brain~\cite{MathBrainRepo}.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~12 of Berger et al.~\cite{Berger} was taken. An OpenAI Codex
-session (model gpt-6.2-sol) produced the two codes, the proof with both existence arguments, and exact rational
-certificates. A second Codex session of the same model, given the manuscript as a blind auditor, checked the argument
-line by line and wrote the certificate script \texttt{check\_enclosures.py} distributed with this paper. A Claude Opus 5.5 (Anthropic) session, which
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~12 of Berger et al.~\cite{Berger} was taken, and directed the
+work of the agents. The parameter domain and the strange attractor are due to Misiurewicz~\cite{Mis80}, the kneading
+theory used here is that of Ishii~\cite{Ishii1,Ishii2} and of Misiurewicz and \v{S}timac~\cite{MS16,MS18}, and the
+first-fold pair of the question is treated by de Azevedo Silveira~\cite{Silveira}. Results known before this work are
+those cited; the two codes of Theorem~\ref{thm:main} and their proof are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex agent produced the two codes, the proof with both existence arguments, and exact rational
+certificates. A second Codex agent, given the manuscript as a blind auditor, checked the argument line by line and wrote
+the certificate script \texttt{check\_enclosures.py} distributed with this paper. A Claude Opus 5.5 agent, which
 consulted a second Claude model acting as reviewer, checked the argument and the script by hand, recomputed the two
 solutions independently in high-precision arithmetic in the original coordinates, compared the definition of the
-kneading set with~\cite{MS18}, and wrote the present text and the open problems. The kneading theory used here is that
-of Ishii~\cite{Ishii1,Ishii2} and of Misiurewicz and \v{S}timac~\cite{MS16,MS18}, and the question is that of Berger
-et al.~\cite{Berger}. The computations are in Python: exact rational interval arithmetic for the certificate, and
-$90$-digit decimal arithmetic for the independent recomputation. No proof assistant was used. The human author directed and authorized the final release of this paper,
-stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
-responsibility.
+kneading set with~\cite{MS18}, and wrote the present text and the open problems. The computations are in Python: exact
+rational interval arithmetic for the certificate, and $90$-digit decimal arithmetic for the independent recomputation.
+No proof assistant was used. The author directed and authorized the release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
@@ -378,6 +384,10 @@ arXiv:2312.03907.
 \bibitem{Silveira}
 G.~de Azevedo Silveira, \emph{Kneading sequences determine parameters for the Lozi family}, Zenodo, 2026.
 \url{https://doi.org/10.5281/zenodo.18829061}
+
+\bibitem{He}
+Z.~He, \emph{A finite-past criterion for Lozi turning-point itineraries}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25142817}
 
 \bibitem{Ishii1}
 Y.~Ishii, \emph{Towards a kneading theory for Lozi mappings I: a solution of the pruning front conjecture and the first
