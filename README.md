@@ -1,5 +1,7 @@
 # Two kneading sequences shared by distinct Lozi maps
 
+[Paper (PDF)](two-kneading-sequences-shared-by-distinct-lozi-maps.pdf)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25116346.svg)](https://doi.org/10.5281/zenodo.25116346)
 
 Yitzchak Shmalo
